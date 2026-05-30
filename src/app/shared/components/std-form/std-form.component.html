@@ -1,0 +1,57 @@
+<div class="card">
+    <div class="card-body">
+        <h4>{{isInEditMode? 'Update Student': 'Add Student'}}</h4>
+        <form #stdform="ngForm" (ngSubmit)="onAdd()">
+            <div class="form-group">
+                <label for="fname">First Name</label>
+                <input
+                required
+                ngModel
+                name="fname"
+                type="text" class="form-control">
+            </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input
+                required
+                ngModel
+                name="lname"
+                type="text" class="form-control">
+            </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                required
+                ngModel
+                name="email"
+                type="text" class="form-control">
+            </div>
+              <div class="form-group">
+                <label for="contact">Contact</label>
+                <input
+                required
+                ngModel
+                name="contact"
+                type="number" class="form-control">
+            </div>
+              <div class="form-group">
+                <label for="isActive">Is Active</label>
+                <select   required class="form-control"
+                ngModel
+                name="isActive">
+                <option [ngValue]="true">Yes</option>
+                <option [ngValue]="false">No</option>
+            </select>
+            </div>
+            <button 
+            [disabled]="stdform.invalid"
+            *ngIf="!isInEditMode"
+            mat-raised-button color="primary" type="submit" class="w-100">Add Student</button>
+            <button 
+            (click)="onUpdate()"
+            [disabled]="stdform.invalid"
+            *ngIf="isInEditMode"
+            mat-raised-button color="warn" type="button" class="w-100">Update Student</button>
+        </form>
+    </div>
+</div>
